@@ -1,0 +1,124 @@
+<div class="hero-sec-cont">
+  <video autoplay muted loop playsinline preload="auto" id="bg-video">
+    <source src="/video/topo.mp4" type="video/mp4">
+    Seu nav não suporta vídeos HTML5.
+  </video>
+
+  <div class="content-overlay">
+    <img src="/images/logo.png" alt="Logo" class="hero-logo">
+    <h1 class="msg-boasvindas">O café que une o Brasil.</h1>
+    <p class="tagline">Junção de 2 estados fortes na cafeicultura.</p>
+  </div>
+
+  <!-- Seta p/ baixo -->
+  <a href="#produtos" class="scroll-down">
+    <div class="arrow"></div>
+  </a>
+</div>
+
+<!-- Seção de Produtos -->
+<section id="produtos" class="prod-selec">
+  <div class="carousel-wrapper">
+    
+    <!-- Botão Anterior -->
+    <button class="nav-arrow prev" (click)="prev()" aria-label="Anterior">
+      <span class="arrow-icon left"></span>
+    </button>
+
+    <div class="prod-cont" [class.fade-in]="!isAnimating">
+      
+      <!-- Esq: Especificações -->
+      <div class="prod-info">
+        <h2 class="prod-title">{{ currentProduct.title }}</h2>
+        <p class="prod-desc">{{ currentProduct.desc }}</p>
+
+        <ul class="prod-specs">
+          <li><strong>Tipo:</strong> {{ currentProduct.specs.type }}</li>
+          <li><strong>Torra:</strong> {{ currentProduct.specs.roast }}</li>
+          <li><strong>Origem:</strong> {{ currentProduct.specs.origin }}</li>
+        </ul>
+
+        <button class="btn-comprar">Saiba Mais</button>
+      </div>
+
+      <!-- Dir: Foto do Produto -->
+      <div class="prod-img-cont">
+        <div class="img-card">
+          <img [src]="currentProduct.image" [alt]="currentProduct.title" class="prod-img">
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Botão Próximo -->
+    <button class="nav-arrow next" (click)="next()" aria-label="Próximo">
+      <span class="arrow-icon right"></span>
+    </button>
+
+  </div>
+</section>
+
+<!-- Seção História -->
+<!-- Seção Nossa História -->
+<section id="historia" class="history-sec">
+  <div class="container">
+    <div class="history-header">
+      <h2 class="sec-title">Nossa História</h2>
+      <p class="sec-intro">
+        O Café Minas Bahia nasceu da união entre a tradição das montanhas mineiras e a energia das terras baianas. 
+        Nossa marca celebra o encontro do corpo e doçura de Minas com o aroma vibrante da Bahia.
+      </p>
+    </div>
+
+    <div class="move-us">
+      <h3 class="move-title">O que nos move:</h3>
+
+      <!-- Tópico 1: Imagem Esq / Texto Dir -->
+      <div class="move-item">
+        <div class="move-img">
+          <img src="images\uniao.png" alt="União de Origens">
+        </div>
+        <div class="move-text">
+          <h4>União de Origens</h4>
+          <p>Selecionamos o melhor de cada região para criar um blend equilibrado e autêntico.</p>
+        </div>
+      </div>
+
+      <!-- Tópico 2: Texto Esq / Imagem Dir (Invertido no CSS) -->
+      <div class="move-item reverse">
+        <div class="move-img">
+          <img src="public\images\qualidade.jpg" alt="Tradição no Grão">
+        </div>
+        <div class="move-text">
+          <h4>Tradição no Grão</h4>
+          <p>Nossa torra é pensada para o paladar brasileiro, garantindo aquele sabor de café fresco que abraça a rotina.</p>
+        </div>
+      </div>
+
+      <!-- Tópico 3: Imagem Esq / Texto Dir -->
+      <div class="move-item">
+        <div class="move-img">
+          <img src="images/qualidade.jpg" alt="Qualidade Acessível">
+        </div>
+        <div class="move-text">
+          <h4>Qualidade Acessível</h4>
+          <p>Do campo para a sua mesa, mantemos o compromisso com a pureza e a intensidade que sua família merece.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Seção Contato -->
+<section class="contato"> 
+  <div class="contato-content">
+    <h2 class="contato-title">Fale Conosco</h2>
+    <p class="contato-text">Tem dúvidas ou quer saber mais sobre nossos produtos? Entre em contato conosco!</p>
+    <form class="contato-form">
+      <input type="text" placeholder="Seu nome" class="contato-input">
+      <input type="email" placeholder="Seu email" class="contato-input">
+      <textarea placeholder="Sua mensagem" class="contato-textarea"></textarea>
+      <button type="submit" class="btn-enviar">Enviar</button>
+    </form>
+  </div>
+</section>
